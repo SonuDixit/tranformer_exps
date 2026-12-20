@@ -1,0 +1,102 @@
+2026-12-19 18:17:53 | INFO | MainProcess | LOG START | run=09_fsdp1_experts_different_debug_detail rank=1 local_rank=1 host=c01d056bf256 pid=1849 log_file=/workspace/fsdp_issue/fsdp_run_logs/rank_logs/09_fsdp1_experts_different_debug_detail.rank1.log
+2026-12-19 18:17:53 | INFO | MainProcess | [rank 1] Full command: /workspace/fsdp_issue/fsdp_conditional_repro.py --timeout-sec 35 --log-dir /workspace/fsdp_issue/fsdp_run_logs/rank_logs --run-name 09_fsdp1_experts_different_debug_detail --api fsdp1 --wrap experts --routing different --layout same --dist-debug detail
+2026-12-19 18:17:53 | INFO | MainProcess | [rank 1] Arguments: {'api': 'fsdp1', 'wrap': 'experts', 'routing': 'different', 'layout': 'same', 'dist_debug': 'detail', 'backward': False, 'unused_grads': False, 'steps': 1, 'timeout_sec': 35, 'log_dir': '/workspace/fsdp_issue/fsdp_run_logs/rank_logs', 'run_name': '09_fsdp1_experts_different_debug_detail'}
+2026-12-19 18:17:53 | INFO | MainProcess | [rank 1] PyTorch version: 2.16.0+cu132; CUDA build: 13.2
+2026-12-19 18:17:54 | INFO | MainProcess | [rank 1] CUDA device: NVIDIA A100-PCIE-40GB; device=cuda:1
+2026-12-19 18:17:54 | INFO | MainProcess | [rank 1] Rank log file: /workspace/fsdp_issue/fsdp_run_logs/rank_logs/09_fsdp1_experts_different_debug_detail.rank1.log
+2026-12-19 18:17:54 | INFO | MainProcess | [rank 1] INITIAL M1 parameter inventory: [('linear.weight', (4, 4), 16)]
+2026-12-19 18:17:54 | INFO | MainProcess | [rank 1] INITIAL M2 parameter inventory: [('linear.weight', (4, 4), 16)]
+2026-12-19 18:17:55 | INFO | MainProcess | [rank 1] STEP 0: api=fsdp1 wrap=experts routing=different layout=same dist_debug=detail branch=M2
+2026-12-19 18:17:55 | ERROR | MainProcess | FATAL: unhandled exception
+Traceback (most recent call last):
+  File "/workspace/fsdp_issue/fsdp_conditional_repro.py", line 402, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/fsdp_issue/fsdp_conditional_repro.py", line 357, in main
+    y, parameter_error = model(x, branch, rank)
+                         ^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1788, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1799, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/distributed/fsdp/fully_sharded_data_parallel.py", line 865, in forward
+    output = self._fsdp_wrapped_module(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1788, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1799, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/fsdp_issue/fsdp_conditional_repro.py", line 239, in forward
+    y, error = self.m2(x, rank)
+               ^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1788, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1799, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/distributed/fsdp/fully_sharded_data_parallel.py", line 851, in forward
+    args, kwargs = _pre_forward(
+                   ^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/distributed/fsdp/_runtime_utils.py", line 382, in _pre_forward
+    state._exec_order_data.record_pre_forward(handle, module.training)
+  File "/venv/main/lib/python3.12/site-packages/torch/distributed/fsdp/_exec_order_utils.py", line 163, in record_pre_forward
+    self._check_order(handle, is_training)
+  File "/venv/main/lib/python3.12/site-packages/torch/distributed/fsdp/_exec_order_utils.py", line 262, in _check_order
+    r1_param_names = self._get_names_from_handle_indices(i1)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/distributed/fsdp/_exec_order_utils.py", line 336, in _get_names_from_handle_indices
+    fqns.append(self.param_to_fqn[flat_param])
+                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: Parameter containing:
+tensor([1., 1., 1., 1., 1., 1., 1., 1.], device='cuda:1', requires_grad=True)
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/workspace/fsdp_issue/fsdp_conditional_repro.py", line 402, in <module>
+[rank1]:     raise SystemExit(main())
+[rank1]:                      ^^^^^^
+[rank1]:   File "/workspace/fsdp_issue/fsdp_conditional_repro.py", line 357, in main
+[rank1]:     y, parameter_error = model(x, branch, rank)
+[rank1]:                          ^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1788, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1799, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/venv/main/lib/python3.12/site-packages/torch/distributed/fsdp/fully_sharded_data_parallel.py", line 865, in forward
+[rank1]:     output = self._fsdp_wrapped_module(*args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1788, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1799, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/workspace/fsdp_issue/fsdp_conditional_repro.py", line 239, in forward
+[rank1]:     y, error = self.m2(x, rank)
+[rank1]:                ^^^^^^^^^^^^^^^^
+[rank1]:   File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1788, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1799, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/venv/main/lib/python3.12/site-packages/torch/distributed/fsdp/fully_sharded_data_parallel.py", line 851, in forward
+[rank1]:     args, kwargs = _pre_forward(
+[rank1]:                    ^^^^^^^^^^^^^
+[rank1]:   File "/venv/main/lib/python3.12/site-packages/torch/distributed/fsdp/_runtime_utils.py", line 382, in _pre_forward
+[rank1]:     state._exec_order_data.record_pre_forward(handle, module.training)
+[rank1]:   File "/venv/main/lib/python3.12/site-packages/torch/distributed/fsdp/_exec_order_utils.py", line 163, in record_pre_forward
+[rank1]:     self._check_order(handle, is_training)
+[rank1]:   File "/venv/main/lib/python3.12/site-packages/torch/distributed/fsdp/_exec_order_utils.py", line 262, in _check_order
+[rank1]:     r1_param_names = self._get_names_from_handle_indices(i1)
+[rank1]:                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/venv/main/lib/python3.12/site-packages/torch/distributed/fsdp/_exec_order_utils.py", line 336, in _get_names_from_handle_indices
+[rank1]:     fqns.append(self.param_to_fqn[flat_param])
+[rank1]:                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+[rank1]: KeyError: Parameter containing:
+[rank1]: tensor([1., 1., 1., 1., 1., 1., 1., 1.], device='cuda:1', requires_grad=True)

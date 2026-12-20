@@ -1,0 +1,54 @@
+================================================================
+01_same_route_no_unused_option
+Expected gradient comparison: MATCH
+Command: torchrun --standalone --nproc_per_node=2 /workspace/fsdp_issue/fsdp_gradient_compare.py --timeout-sec 60 --grad-tol 1e-5 --log-dir /workspace/fsdp_issue/fsdp_gradient_logs/rank_logs --run-name 01_same_route_no_unused_option --routing same --layout same
+Started: 2026-12-19T18:42:06+00:00
+Finished: 2026-12-19T18:42:13+00:00
+Exit code: 0
+Observed gradient comparison: MATCH
+Console log: /workspace/fsdp_issue/fsdp_gradient_logs/01_same_route_no_unused_option.console.log
+Rank logs: /workspace/fsdp_issue/fsdp_gradient_logs/rank_logs/01_same_route_no_unused_option.rank0.log and rank1.log
+STATUS: MATCH
+
+================================================================
+02_different_routes_no_unused_option
+Expected gradient comparison: MISMATCH
+Command: torchrun --standalone --nproc_per_node=2 /workspace/fsdp_issue/fsdp_gradient_compare.py --timeout-sec 60 --grad-tol 1e-5 --log-dir /workspace/fsdp_issue/fsdp_gradient_logs/rank_logs --run-name 02_different_routes_no_unused_option --routing different --layout same
+Started: 2026-12-19T18:42:13+00:00
+Finished: 2026-12-19T18:42:21+00:00
+Exit code: 1
+Observed gradient comparison: MISMATCH
+Console log: /workspace/fsdp_issue/fsdp_gradient_logs/02_different_routes_no_unused_option.console.log
+Rank logs: /workspace/fsdp_issue/fsdp_gradient_logs/rank_logs/02_different_routes_no_unused_option.rank0.log and rank1.log
+STATUS: EXPECTED_MISMATCH_DETECTED
+
+================================================================
+03_different_routes_with_unused_option
+Expected gradient comparison: MATCH
+Command: torchrun --standalone --nproc_per_node=2 /workspace/fsdp_issue/fsdp_gradient_compare.py --timeout-sec 60 --grad-tol 1e-5 --log-dir /workspace/fsdp_issue/fsdp_gradient_logs/rank_logs --run-name 03_different_routes_with_unused_option --routing different --layout same --unused-grads
+Started: 2026-12-19T18:42:21+00:00
+Finished: 2026-12-19T18:42:28+00:00
+Exit code: 0
+Observed gradient comparison: MATCH
+Console log: /workspace/fsdp_issue/fsdp_gradient_logs/03_different_routes_with_unused_option.console.log
+Rank logs: /workspace/fsdp_issue/fsdp_gradient_logs/rank_logs/03_different_routes_with_unused_option.rank0.log and rank1.log
+STATUS: MATCH
+
+================================================================
+04_different_routes_same_total_numel_with_unused_option
+Expected gradient comparison: MATCH
+Command: torchrun --standalone --nproc_per_node=2 /workspace/fsdp_issue/fsdp_gradient_compare.py --timeout-sec 60 --grad-tol 1e-5 --log-dir /workspace/fsdp_issue/fsdp_gradient_logs/rank_logs --run-name 04_different_routes_same_total_numel_with_unused_option --routing different --layout different_same_numel --unused-grads
+Started: 2026-12-19T18:42:28+00:00
+Finished: 2026-12-19T18:42:35+00:00
+Exit code: 0
+Observed gradient comparison: MATCH
+Console log: /workspace/fsdp_issue/fsdp_gradient_logs/04_different_routes_same_total_numel_with_unused_option.console.log
+Rank logs: /workspace/fsdp_issue/fsdp_gradient_logs/rank_logs/04_different_routes_same_total_numel_with_unused_option.rank0.log and rank1.log
+STATUS: MATCH
+
+================================================================
+Gradient comparison matrix finished: 2026-12-19T18:42:35+00:00
+Unexpected results: 0
+Summary: /workspace/fsdp_issue/fsdp_gradient_logs/summary.txt
+Rank logs: /workspace/fsdp_issue/fsdp_gradient_logs/rank_logs
+================================================================

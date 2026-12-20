@@ -1,0 +1,321 @@
+Welcome to your vast.ai container! This session is running in `tmux`.
+To disconnect without closing your processes, press ctrl+b, release, then d.
+To disable auto-tmux, run `touch ~/.no_auto_tmux` and reconnect. See also https://tmuxcheatsheet.com/
+Activated conda/uv virtual environment at /venv/main
+(main) root@C.66905905:/workspace$ mkdir fsdp_issue
+(main) root@C.66905905:/workspace$ ls fsdp_issue/
+env_backup      fsdp_conditional_repro.py  fsdp_gradient_logs  run_fsdp_experiments.sh
+env_install.sh  fsdp_gradient_compare.py   fsdp_run_logs       run_fsdp_gradient_compare.sh
+(main) root@C.66905905:/workspace$ cd fsdp_issue/
+(main) root@C.66905905:/workspace/fsdp_issue$ chmod +x env_install.sh
+(main) root@C.66905905:/workspace/fsdp_issue$ ./env_install.sh
+Collecting torch
+  Downloading torch-2.16.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (29 kB)
+Requirement already satisfied: filelock in /venv/main/lib/python3.12/site-packages (from torch) (4.6.2)
+Requirement already satisfied: typing-extensions>=4.15.0 in /venv/main/lib/python3.12/site-packages (from torch) (4.16.0)
+Requirement already satisfied: setuptools>=77.0.3 in /venv/main/lib/python3.12/site-packages (from torch) (84.2.1)
+Collecting sympy>=1.13.3 (from torch)
+  Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting networkx>=2.5.1 (from torch)
+  Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+Collecting jinja2 (from torch)
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Requirement already satisfied: fsspec>=0.8.5 in /venv/main/lib/python3.12/site-packages (from torch) (2026.9.0)
+Collecting cuda-toolkit==13.2.2 (from cuda-toolkit[cudart,cufft,cufile,cupti,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Lin
+ux"->torch)
+  Downloading cuda_toolkit-13.2.2-py2.py3-none-any.whl.metadata (20 kB)
+Collecting nvidia-cublas==13.4.3.11 (from torch)
+  Downloading nvidia_cublas-13.4.3.11-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cusolver==12.2.0.11 (from torch)
+  Downloading nvidia_cusolver-12.2.0.11-py3-none-manylinux_2_27_x86_64.whl.metadata (1.9 kB)
+Collecting cuda-bindings<14,>=13.0.3 (from torch)
+  Downloading cuda_bindings-13.5.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (2.5 kB)
+Collecting nvidia-cudnn-cu13==9.28.1.4 (from torch)
+  Downloading nvidia_cudnn_cu13-9.28.1.4-py3-none-manylinux_2_27_x86_64.whl.metadata (1.9 kB)
+Collecting nvidia-cusparselt-cu13==0.8.1.post1 (from torch)
+  Downloading nvidia_cusparselt_cu13-0.8.1.post1-py3-none-manylinux2014_x86_64.whl.metadata (12 kB)
+Collecting nvidia-nccl-cu13==2.32.3 (from torch)
+  Downloading nvidia_nccl_cu13-2.32.3-py3-none-manylinux_2_27_x86_64.whl.metadata (2.1 kB)
+Collecting nvidia-nvshmem-cu13==3.8.0 (from torch)
+  Downloading nvidia_nvshmem_cu13-3.8.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.2 kB)
+Collecting triton~=3.9.0 (from torch)
+  Downloading triton-3.9.0-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (978 bytes)
+Collecting nvidia-cuda-runtime==13.2.86.* (from cuda-toolkit[cudart,cufft,cufile,cupti,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_syst
+em == "Linux"->torch)
+  Downloading nvidia_cuda_runtime-13.2.86-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cufft==12.2.0.57.* (from cuda-toolkit[cudart,cufft,cufile,cupti,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system ==
+ "Linux"->torch)
+  Downloading nvidia_cufft-12.2.0.57-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-nvjitlink<14,>=13.2.86 (from cuda-toolkit[cudart,cufft,cufile,cupti,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_syste
+m == "Linux"->torch)
+  Downloading nvidia_nvjitlink-13.5.79-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (968 bytes)
+Collecting nvidia-cufile==1.17.1.22.* (from cuda-toolkit[cudart,cufft,cufile,cupti,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system =
+= "Linux"->torch)
+  Downloading nvidia_cufile-1.17.1.22-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cuda-cupti==13.2.86.* (from cuda-toolkit[cudart,cufft,cufile,cupti,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system
+ == "Linux"->torch)
+  Downloading nvidia_cuda_cupti-13.2.86-py3-none-manylinux_2_25_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cusparse==12.7.10.12.* (from cuda-toolkit[cudart,cufft,cufile,cupti,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_syste
+m == "Linux"->torch)
+  Downloading nvidia_cusparse-12.7.10.12-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cuda-nvrtc==13.2.86.* (from cuda-toolkit[cudart,cufft,cufile,cupti,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system
+ == "Linux"->torch)
+  Downloading nvidia_cuda_nvrtc-13.2.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-nvtx==13.2.86.* (from cuda-toolkit[cudart,cufft,cufile,cupti,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "L
+inux"->torch)
+  Downloading nvidia_nvtx-13.2.86-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl.metadata (1.9 kB)
+Collecting nvidia-cuda-cccl (from nvidia-nvshmem-cu13==3.8.0->torch)
+  Downloading nvidia_cuda_cccl-13.3.5.0.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+Collecting cuda-pathfinder>=1.4.2 (from cuda-bindings<14,>=13.0.3->torch)
+  Downloading cuda_pathfinder-1.10.1-py3-none-any.whl.metadata (2.7 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch)
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch)
+  Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Downloading torch-2.16.0-cp312-cp312-manylinux_2_28_x86_64.whl (547.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 547.2/547.2 MB 148.9 MB/s  0:00:03
+Downloading cuda_toolkit-13.2.2-py2.py3-none-any.whl (2.6 kB)
+Downloading nvidia_cublas-13.4.3.11-py3-none-manylinux_2_27_x86_64.whl (404.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 404.9/404.9 MB 169.8 MB/s  0:00:01
+Downloading nvidia_cudnn_cu13-9.28.1.4-py3-none-manylinux_2_27_x86_64.whl (516.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 516.8/516.8 MB 146.3 MB/s  0:00:02
+Downloading nvidia_cusolver-12.2.0.11-py3-none-manylinux_2_27_x86_64.whl (227.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 227.9/227.9 MB 222.2 MB/s  0:00:01
+Downloading nvidia_cusparselt_cu13-0.8.1.post1-py3-none-manylinux2014_x86_64.whl (170.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 170.1/170.1 MB 270.8 MB/s  0:00:00
+Downloading nvidia_nccl_cu13-2.32.3-py3-none-manylinux_2_27_x86_64.whl (305.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 305.1/305.1 MB 181.2 MB/s  0:00:01
+Downloading nvidia_nvshmem_cu13-3.8.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (182.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 182.1/182.1 MB 168.1 MB/s  0:00:01
+Downloading cuda_bindings-13.5.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (8.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.4/8.4 MB 194.1 MB/s  0:00:00
+Downloading nvidia_cuda_cupti-13.2.86-py3-none-manylinux_2_25_x86_64.whl (12.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 212.6 MB/s  0:00:00
+Downloading nvidia_cuda_nvrtc-13.2.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (47.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 47.0/47.0 MB 318.9 MB/s  0:00:00
+Downloading nvidia_cuda_runtime-13.2.86-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 132.4 MB/s  0:00:00
+Downloading nvidia_cufft-12.2.0.57-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (218.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 218.3/218.3 MB 242.9 MB/s  0:00:00
+Downloading nvidia_cufile-1.17.1.22-py3-none-manylinux_2_27_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 97.4 MB/s  0:00:00
+Downloading nvidia_cusparse-12.7.10.12-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (151.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 151.0/151.0 MB 364.1 MB/s  0:00:00
+Downloading nvidia_nvjitlink-13.5.79-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (47.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 47.3/47.3 MB 320.9 MB/s  0:00:00
+Downloading nvidia_nvtx-13.2.86-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl (153 kB)
+Downloading triton-3.9.0-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (285.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 285.7/285.7 MB 181.0 MB/s  0:00:01
+Downloading cuda_pathfinder-1.10.1-py3-none-any.whl (65 kB)
+Downloading networkx-3.7-py3-none-any.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 107.0 MB/s  0:00:00
+Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 146.3 MB/s  0:00:00
+Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 29.8 MB/s  0:00:00
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Downloading nvidia_cuda_cccl-13.3.5.0.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.1/4.1 MB 154.7 MB/s  0:00:00
+Installing collected packages: nvidia-nvjitlink, nvidia-cusparselt-cu13, mpmath, cuda-toolkit, triton, sympy, nvidia-nvtx, nvidia-nccl-cu13,
+ nvidia-cusparse, nvidia-cufile, nvidia-cufft, nvidia-cuda-runtime, nvidia-cuda-nvrtc, nvidia-cuda-cupti, nvidia-cuda-cccl, networkx, Markup
+Safe, cuda-pathfinder, nvidia-nvshmem-cu13, nvidia-cublas, jinja2, cuda-bindings, nvidia-cusolver, nvidia-cudnn-cu13, torch
+Successfully installed MarkupSafe-3.0.4 cuda-bindings-13.5.1 cuda-pathfinder-1.10.1 cuda-toolkit-13.2.2 jinja2-3.1.6 mpmath-1.3.0 networkx-3
+.7 nvidia-cublas-13.4.3.11 nvidia-cuda-cccl-13.3.5.0.6 nvidia-cuda-cupti-13.2.86 nvidia-cuda-nvrtc-13.2.86 nvidia-cuda-runtime-13.2.86 nvidi
+a-cudnn-cu13-9.28.1.4 nvidia-cufft-12.2.0.57 nvidia-cufile-1.17.1.22 nvidia-cusolver-12.2.0.11 nvidia-cusparse-12.7.10.12 nvidia-cusparselt-
+cu13-0.8.1.post1 nvidia-nccl-cu13-2.32.3 nvidia-nvjitlink-13.5.79 nvidia-nvshmem-cu13-3.8.0 nvidia-nvtx-13.2.86 sympy-1.14.0 torch-2.16.0 tr
+iton-3.9.0
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly
+ rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-u
+ser-action option if you know what you are doing and want to suppress this warning.
+^[[B^[[B^[[B^[[B^[[B^[[B(main) root@C.66905905:/workspace/fsdp_issue$ python
+Python 3.12.16 (main, Oct 26 2026, 11:37:43) [GCC 15.3.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import torch
+/venv/main/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:376: UserWarning: Failed to initialize NumPy: No module named
+ 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+>>> exit()
+(main) root@C.66905905:/workspace/fsdp_issue$ python - <<'PY'
+import torch
+
+print("PyTorch:", torch.__version__)
+print("CUDA build:", torch.version.cuda)
+print("CUDA available:", torch.cuda.is_available())
+print("GPU count:", torch.cuda.device_count())
+
+for i in range(torch.cuda.device_count()):
+    print(f"GPU {i}:", torch.cuda.get_device_name(i))
+PY
+/venv/main/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:376: UserWarning: Failed to initialize NumPy: No module named
+ 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+PyTorch: 2.16.0+cu132
+CUDA build: 13.2
+CUDA available: True
+GPU count: 2
+GPU 0: NVIDIA A100-PCIE-40GB
+GPU 1: NVIDIA A100-PCIE-40GB
+(main) root@C.66905905:/workspace/fsdp_issue$ timeout 90s torchrun --standalone --nproc_per_node=2 \
+  fsdp_conditional_repro.py \
+  --api fsdp2 \
+  --wrap experts \
+  --routing different \
+  --layout same \
+  --backward
+/venv/main/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:376: UserWarning: Failed to initialize NumPy: No module named
+ 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+W1220 06:27:55.260000 1527 site-packages/torch/distributed/run.py:982]
+W1220 06:27:55.260000 1527 site-packages/torch/distributed/run.py:982] *****************************************
+W1220 06:27:55.260000 1527 site-packages/torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1
+ in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed.
+W1220 06:27:55.260000 1527 site-packages/torch/distributed/run.py:982] *****************************************
+/venv/main/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:376: UserWarning: Failed to initialize NumPy: No module named
+ 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+/venv/main/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:376: UserWarning: Failed to initialize NumPy: No module named
+ 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+2026-12-20 06:27:57 | INFO | MainProcess | LOG START | run=manual rank=0 local_rank=0 host=cde32eefc952 pid=1533 log_file=/workspace/fsdp_is
+sue/fsdp_run_logs/rank_logs/manual.rank0.log
+2026-12-20 06:27:57 | INFO | MainProcess | [rank 0] Full command: fsdp_conditional_repro.py --api fsdp2 --wrap experts --routing different -
+-layout same --backward
+2026-12-20 06:27:57 | INFO | MainProcess | [rank 0] Arguments: {'api': 'fsdp2', 'wrap': 'experts', 'routing': 'different', 'layout': 'same',
+ 'dist_debug': 'off', 'backward': True, 'unused_grads': False, 'steps': 1, 'timeout_sec': 60, 'log_dir': 'fsdp_run_logs/rank_logs', 'run_nam
+e': 'manual'}
+2026-12-20 06:27:57 | INFO | MainProcess | [rank 0] PyTorch version: 2.16.0+cu132; CUDA build: 13.2
+2026-12-20 06:27:57 | INFO | MainProcess | LOG START | run=manual rank=1 local_rank=1 host=cde32eefc952 pid=1534 log_file=/workspace/fsdp_is
+sue/fsdp_run_logs/rank_logs/manual.rank1.log
+2026-12-20 06:27:57 | INFO | MainProcess | [rank 1] Full command: fsdp_conditional_repro.py --api fsdp2 --wrap experts --routing different -
+-layout same --backward
+2026-12-20 06:27:57 | INFO | MainProcess | [rank 1] Arguments: {'api': 'fsdp2', 'wrap': 'experts', 'routing': 'different', 'layout': 'same',
+ 'dist_debug': 'off', 'backward': True, 'unused_grads': False, 'steps': 1, 'timeout_sec': 60, 'log_dir': 'fsdp_run_logs/rank_logs', 'run_nam
+e': 'manual'}
+2026-12-20 06:27:57 | INFO | MainProcess | [rank 1] PyTorch version: 2.16.0+cu132; CUDA build: 13.2
+2026-12-20 06:27:57 | INFO | MainProcess | [rank 0] CUDA device: NVIDIA A100-PCIE-40GB; device=cuda:0
+2026-12-20 06:27:57 | INFO | MainProcess | [rank 0] Rank log file: /workspace/fsdp_issue/fsdp_run_logs/rank_logs/manual.rank0.log
+2026-12-20 06:27:57 | INFO | MainProcess | [rank 1] CUDA device: NVIDIA A100-PCIE-40GB; device=cuda:1
+2026-12-20 06:27:57 | INFO | MainProcess | [rank 1] Rank log file: /workspace/fsdp_issue/fsdp_run_logs/rank_logs/manual.rank1.log
+2026-12-20 06:27:57 | INFO | MainProcess | [rank 0] INITIAL M1 parameter inventory: [('linear.weight', (4, 4), 16)]
+2026-12-20 06:27:57 | INFO | MainProcess | [rank 1] INITIAL M1 parameter inventory: [('linear.weight', (4, 4), 16)]
+2026-12-20 06:27:57 | INFO | MainProcess | [rank 0] INITIAL M2 parameter inventory: [('linear.weight', (4, 4), 16)]
+2026-12-20 06:27:57 | INFO | MainProcess | [rank 1] INITIAL M2 parameter inventory: [('linear.weight', (4, 4), 16)]
+2026-12-20 06:27:58 | INFO | MainProcess | [rank 1] STEP 0: api=fsdp2 wrap=experts routing=different layout=same dist_debug=off branch=M2
+2026-12-20 06:27:58 | INFO | MainProcess | [rank 0] STEP 0: api=fsdp2 wrap=experts routing=different layout=same dist_debug=off branch=M1
+2026-12-20 06:27:58 | INFO | MainProcess | [rank 1] FORWARD PARAM M2.linear.weight: shape=(4, 4) expected=2.0 mean=1.5000 max_abs_error=1.00
+00 first_values=[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+2026-12-20 06:27:58 | INFO | MainProcess | [rank 0] FORWARD PARAM M1.linear.weight: shape=(4, 4) expected=1.0 mean=1.5000 max_abs_error=1.00
+00 first_values=[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+2026-12-20 06:27:58 | INFO | MainProcess | [rank 1] Selected M2; expert parameter max_abs_error=1.000000
+2026-12-20 06:27:58 | INFO | MainProcess | [rank 0] Selected M1; expert parameter max_abs_error=1.000000
+2026-12-20 06:27:58 | INFO | MainProcess | [rank 1] FORWARD DONE: output_shape=(2, 4) output_mean=1.500000 loss=2.500000 parameter_error=1.0
+00000
+2026-12-20 06:27:58 | INFO | MainProcess | [rank 0] FORWARD DONE: output_shape=(2, 4) output_mean=1.500000 loss=2.500000 parameter_error=1.0
+00000
+2026-12-20 06:27:58 | INFO | MainProcess | [rank 1] GLOBAL max parameter error across ranks: 1.000000
+2026-12-20 06:27:58 | INFO | MainProcess | [rank 0] GLOBAL max parameter error across ranks: 1.000000
+2026-12-20 06:27:58 | INFO | MainProcess | [rank 1] Starting backward
+2026-12-20 06:27:58 | INFO | MainProcess | [rank 0] Starting backward
+2026-12-20 06:27:58 | INFO | MainProcess | [rank 1] Backward completed
+2026-12-20 06:27:58 | INFO | MainProcess | [rank 0] Backward completed
+2026-12-20 06:27:58 | INFO | MainProcess | [rank 1] GRAD root_scale: ((4,), 2.8284270763397217)
+2026-12-20 06:27:58 | INFO | MainProcess | [rank 1] GRAD m1.linear.weight: None
+2026-12-20 06:27:58 | INFO | MainProcess | [rank 0] GRAD root_scale: ((4,), 0.7071067690849304)
+2026-12-20 06:27:58 | INFO | MainProcess | [rank 1] GRAD m2.linear.weight: ((4, 4), 0.7071067690849304)
+2026-12-20 06:27:58 | INFO | MainProcess | [rank 0] GRAD m1.linear.weight: ((4, 4), 0.3535533845424652)
+2026-12-20 06:27:58 | INFO | MainProcess | [rank 0] GRAD m2.linear.weight: None
+2026-12-20 06:27:59 | INFO | MainProcess | [rank 1] Optimizer step completed
+2026-12-20 06:27:59 | INFO | MainProcess | [rank 0] Optimizer step completed
+2026-12-20 06:27:59 | INFO | MainProcess | [rank 1] Experiment completed
+2026-12-20 06:27:59 | INFO | MainProcess | [rank 0] Experiment completed
+(main) root@C.66905905:/workspace/fsdp_issue$ timeout 90s torchrun --standalone --nproc_per_node=2 \
+  fsdp_conditional_repro.py \
+  --api fsdp2 \
+  --wrap experts \
+  --routing different \
+  --layout different_same_numel \
+  --backward
+/venv/main/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:376: UserWarning: Failed to initialize NumPy: No module named
+ 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+W1220 06:28:08.998000 1557 site-packages/torch/distributed/run.py:982]
+W1220 06:28:08.998000 1557 site-packages/torch/distributed/run.py:982] *****************************************
+W1220 06:28:08.998000 1557 site-packages/torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1
+ in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed.
+W1220 06:28:08.998000 1557 site-packages/torch/distributed/run.py:982] *****************************************
+/venv/main/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:376: UserWarning: Failed to initialize NumPy: No module named
+ 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+/venv/main/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:376: UserWarning: Failed to initialize NumPy: No module named
+ 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+2026-12-20 06:28:10 | INFO | MainProcess | LOG START | run=manual rank=0 local_rank=0 host=cde32eefc952 pid=1563 log_file=/workspace/fsdp_is
+sue/fsdp_run_logs/rank_logs/manual.rank0.log
+2026-12-20 06:28:10 | INFO | MainProcess | [rank 0] Full command: fsdp_conditional_repro.py --api fsdp2 --wrap experts --routing different -
+-layout different_same_numel --backward
+2026-12-20 06:28:10 | INFO | MainProcess | [rank 0] Arguments: {'api': 'fsdp2', 'wrap': 'experts', 'routing': 'different', 'layout': 'differ
+ent_same_numel', 'dist_debug': 'off', 'backward': True, 'unused_grads': False, 'steps': 1, 'timeout_sec': 60, 'log_dir': 'fsdp_run_logs/rank
+_logs', 'run_name': 'manual'}
+2026-12-20 06:28:10 | INFO | MainProcess | [rank 0] PyTorch version: 2.16.0+cu132; CUDA build: 13.2
+2026-12-20 06:28:10 | INFO | MainProcess | LOG START | run=manual rank=1 local_rank=1 host=cde32eefc952 pid=1564 log_file=/workspace/fsdp_is
+sue/fsdp_run_logs/rank_logs/manual.rank1.log
+2026-12-20 06:28:10 | INFO | MainProcess | [rank 1] Full command: fsdp_conditional_repro.py --api fsdp2 --wrap experts --routing different -
+-layout different_same_numel --backward
+2026-12-20 06:28:10 | INFO | MainProcess | [rank 1] Arguments: {'api': 'fsdp2', 'wrap': 'experts', 'routing': 'different', 'layout': 'differ
+ent_same_numel', 'dist_debug': 'off', 'backward': True, 'unused_grads': False, 'steps': 1, 'timeout_sec': 60, 'log_dir': 'fsdp_run_logs/rank
+_logs', 'run_name': 'manual'}
+2026-12-20 06:28:10 | INFO | MainProcess | [rank 1] PyTorch version: 2.16.0+cu132; CUDA build: 13.2
+2026-12-20 06:28:11 | INFO | MainProcess | [rank 0] CUDA device: NVIDIA A100-PCIE-40GB; device=cuda:0
+2026-12-20 06:28:11 | INFO | MainProcess | [rank 0] Rank log file: /workspace/fsdp_issue/fsdp_run_logs/rank_logs/manual.rank0.log
+2026-12-20 06:28:11 | INFO | MainProcess | [rank 1] CUDA device: NVIDIA A100-PCIE-40GB; device=cuda:1
+2026-12-20 06:28:11 | INFO | MainProcess | [rank 1] Rank log file: /workspace/fsdp_issue/fsdp_run_logs/rank_logs/manual.rank1.log
+2026-12-20 06:28:11 | INFO | MainProcess | [rank 0] INITIAL M1 parameter inventory: [('linear.weight', (4, 4), 16)]
+2026-12-20 06:28:11 | INFO | MainProcess | [rank 0] INITIAL M2 parameter inventory: [('fc1.weight', (2, 4), 8), ('fc2.weight', (4, 2), 8)]
+2026-12-20 06:28:11 | INFO | MainProcess | [rank 1] INITIAL M1 parameter inventory: [('linear.weight', (4, 4), 16)]
+2026-12-20 06:28:11 | INFO | MainProcess | [rank 1] INITIAL M2 parameter inventory: [('fc1.weight', (2, 4), 8), ('fc2.weight', (4, 2), 8)]
+2026-12-20 06:28:12 | INFO | MainProcess | [rank 1] STEP 0: api=fsdp2 wrap=experts routing=different layout=different_same_numel dist_debug=
+off branch=M2
+2026-12-20 06:28:12 | INFO | MainProcess | [rank 0] STEP 0: api=fsdp2 wrap=experts routing=different layout=different_same_numel dist_debug=
+off branch=M1
+2026-12-20 06:28:12 | INFO | MainProcess | [rank 0] FORWARD PARAM M1.linear.weight: shape=(4, 4) expected=1.0 mean=1.5000 max_abs_error=1.00
+00 first_values=[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+2026-12-20 06:28:12 | INFO | MainProcess | [rank 1] FORWARD PARAM M2.fc1.weight: shape=(2, 4) expected=2.0 mean=1.5000 max_abs_error=1.0000
+first_values=[1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0]
+2026-12-20 06:28:12 | INFO | MainProcess | [rank 1] FORWARD PARAM M2.fc2.weight: shape=(4, 2) expected=2.0 mean=1.5000 max_abs_error=1.0000
+first_values=[1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0]
+2026-12-20 06:28:12 | INFO | MainProcess | [rank 0] Selected M1; expert parameter max_abs_error=1.000000
+2026-12-20 06:28:12 | INFO | MainProcess | [rank 1] Selected M2; expert parameter max_abs_error=1.000000
+2026-12-20 06:28:12 | INFO | MainProcess | [rank 0] FORWARD DONE: output_shape=(2, 4) output_mean=1.500000 loss=2.500000 parameter_error=1.0
+00000
+2026-12-20 06:28:12 | INFO | MainProcess | [rank 1] FORWARD DONE: output_shape=(2, 4) output_mean=4.500000 loss=22.500000 parameter_error=1.
+000000
+2026-12-20 06:28:12 | INFO | MainProcess | [rank 0] GLOBAL max parameter error across ranks: 1.000000
+2026-12-20 06:28:12 | INFO | MainProcess | [rank 1] GLOBAL max parameter error across ranks: 1.000000
+2026-12-20 06:28:12 | INFO | MainProcess | [rank 0] Starting backward
+2026-12-20 06:28:12 | INFO | MainProcess | [rank 1] Starting backward
+2026-12-20 06:28:12 | INFO | MainProcess | [rank 0] Backward completed
+2026-12-20 06:28:12 | INFO | MainProcess | [rank 1] Backward completed
+2026-12-20 06:28:12 | INFO | MainProcess | [rank 0] GRAD root_scale: ((4,), 3.535533905029297)
+2026-12-20 06:28:12 | INFO | MainProcess | [rank 1] GRAD root_scale: ((4,), 14.142135620117188)
+2026-12-20 06:28:12 | INFO | MainProcess | [rank 1] GRAD m1.linear.weight: None
+2026-12-20 06:28:12 | INFO | MainProcess | [rank 0] GRAD m1.linear.weight: ((4, 4), 4.606381416320801)
+2026-12-20 06:28:12 | INFO | MainProcess | [rank 0] GRAD m2.fc1.weight: None
+2026-12-20 06:28:12 | INFO | MainProcess | [rank 0] GRAD m2.fc2.weight: None
+2026-12-20 06:28:12 | INFO | MainProcess | [rank 1] GRAD m2.fc1.weight: ((2, 4), 4.0)
+2026-12-20 06:28:12 | INFO | MainProcess | [rank 1] GRAD m2.fc2.weight: ((4, 2), 4.98121452331543)
+2026-12-20 06:28:12 | INFO | MainProcess | [rank 0] Optimizer step completed
+2026-12-20 06:28:12 | INFO | MainProcess | [rank 1] Optimizer step completed
+2026-12-20 06:28:12 | INFO | MainProcess | [rank 0] Experiment completed
+2026-12-20 06:28:12 | INFO | MainProcess | [rank 1] Experiment completed
+(main) root@C.66905905:/workspace/fsdp_issue$ ls -t
+env_install.sh  fsdp_gradient_logs            fsdp_gradient_compare.py  run_fsdp_experiments.sh
+env_backup      run_fsdp_gradient_compare.sh  fsdp_run_logs             fsdp_conditional_repro.py
+(main) root@C.66905905:/workspace/fsdp_issue$ find fsdp_issue fsdp_backward_logs -type f 2>/dev/null
+(main) root@C.66905905:/workspace/fsdp_issue$ cd /workspace/fsdp_issue
+
+mkdir -p fsdp_backward_logs
+
+tmux capture-pane -pS - \
+  > fsdp_backward_logs/tmux_capture.txt
+

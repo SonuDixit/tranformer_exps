@@ -1,0 +1,21 @@
+2026-12-19 18:42:24 | INFO | LOG START rank=1 local_rank=1 host=c01d056bf256 pid=2171 file=/workspace/fsdp_issue/fsdp_gradient_logs/rank_logs/03_different_routes_with_unused_option.rank1.log
+2026-12-19 18:42:24 | INFO | [rank 1] PyTorch=2.16.0+cu132 CUDA=13.2
+2026-12-19 18:42:24 | INFO | [rank 1] GPU=NVIDIA A100-PCIE-40GB device=cuda:1
+2026-12-19 18:42:24 | INFO | [rank 1] args={'routing': 'different', 'layout': 'same', 'unused_grads': True, 'steps': 1, 'timeout_sec': 60, 'grad_tol': 1e-05, 'log_dir': '/workspace/fsdp_issue/fsdp_gradient_logs/rank_logs', 'run_name': '03_different_routes_with_unused_option', 'fail_on_mismatch': True}
+2026-12-19 18:42:24 | INFO | [rank 1] rank_log=/workspace/fsdp_issue/fsdp_gradient_logs/rank_logs/03_different_routes_with_unused_option.rank1.log
+2026-12-19 18:42:25 | INFO | [rank 1] Selected branch=M2
+2026-12-19 18:42:25 | INFO | [rank 1] STEP 0: computing reference gradients
+2026-12-19 18:42:25 | INFO | [rank 1] REFERENCE GRAD root_scale: shape=(4,) norm=2.50000000 max_abs=1.25000000
+2026-12-19 18:42:25 | INFO | [rank 1] REFERENCE GRAD m1.linear.weight: shape=(4, 4) norm=0.25000000 max_abs=0.06250000
+2026-12-19 18:42:25 | INFO | [rank 1] REFERENCE GRAD m2.linear.weight: shape=(4, 4) norm=0.50000000 max_abs=0.12500000
+2026-12-19 18:42:26 | INFO | [rank 1] Enabled set_reduce_scatter_unused_params(True)
+2026-12-19 18:42:26 | INFO | [rank 1] STEP 0: forward done output_mean=2.00000000 loss=4.00000000; starting backward
+2026-12-19 18:42:26 | INFO | [rank 1] STEP 0: backward completed
+2026-12-19 18:42:26 | INFO | [rank 1] GRAD COMPARE root_scale: placement=Shard(dim=0, mesh_coordinate=1, start=2, local_size=2) reference_norm=1.767767 actual_norm=1.767767 max_abs_error=0 relative_l2_error=0 grad_is_none=False shape_mismatch=False shape_info=actual_local=(2,) grad_info=type=DTensor global_shape=(4,) local_shape=(2,) placements=(Shard(dim=0),) result=MATCH
+2026-12-19 18:42:26 | INFO | [rank 1] GLOBAL GRAD RESULT root_scale: {'global_max_abs_error': 0.0, 'global_missing_nonzero_grad': 0.0, 'global_shape_mismatch': 0.0, 'global_mismatch': 0.0} result=MATCH
+2026-12-19 18:42:26 | INFO | [rank 1] GRAD COMPARE m1.linear.weight: placement=Shard(dim=0, mesh_coordinate=1, start=2, local_size=2) reference_norm=0.17677669 actual_norm=0.17677669 max_abs_error=0 relative_l2_error=0 grad_is_none=False shape_mismatch=False shape_info=actual_local=(2, 4) grad_info=type=DTensor global_shape=(4, 4) local_shape=(2, 4) placements=(Shard(dim=0),) result=MATCH
+2026-12-19 18:42:26 | INFO | [rank 1] GLOBAL GRAD RESULT m1.linear.weight: {'global_max_abs_error': 0.0, 'global_missing_nonzero_grad': 0.0, 'global_shape_mismatch': 0.0, 'global_mismatch': 0.0} result=MATCH
+2026-12-19 18:42:26 | INFO | [rank 1] GRAD COMPARE m2.linear.weight: placement=Shard(dim=0, mesh_coordinate=1, start=2, local_size=2) reference_norm=0.35355338 actual_norm=0.35355338 max_abs_error=0 relative_l2_error=0 grad_is_none=False shape_mismatch=False shape_info=actual_local=(2, 4) grad_info=type=DTensor global_shape=(4, 4) local_shape=(2, 4) placements=(Shard(dim=0),) result=MATCH
+2026-12-19 18:42:26 | INFO | [rank 1] GLOBAL GRAD RESULT m2.linear.weight: {'global_max_abs_error': 0.0, 'global_missing_nonzero_grad': 0.0, 'global_shape_mismatch': 0.0, 'global_mismatch': 0.0} result=MATCH
+2026-12-19 18:42:26 | INFO | [rank 1] GRADIENT_COMPARISON_RESULT: MATCH
+2026-12-19 18:42:26 | INFO | [rank 1] Reference is the per-parameter gradient of the mean loss across both ranks.

@@ -1,0 +1,96 @@
+/venv/main/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:376: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+W1220 17:53:41.911000 1361 site-packages/torch/distributed/run.py:982] 
+W1220 17:53:41.911000 1361 site-packages/torch/distributed/run.py:982] *****************************************
+W1220 17:53:41.911000 1361 site-packages/torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1220 17:53:41.911000 1361 site-packages/torch/distributed/run.py:982] *****************************************
+/venv/main/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:376: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+/venv/main/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:376: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+2026-12-20 17:53:43 | INFO | LOG START rank=1 local_rank=1 host=8e78be396bf6 pid=1368 file=/workspace/fsdp_issue/fsdp2_gradient_test_logs/rank_logs/experts_different_same_unused_grads.rank1.log
+2026-12-20 17:53:43 | INFO | [rank 1] Command: fsdp2_expert_gradient_test.py --timeout-sec 45 --log-dir fsdp2_gradient_test_logs/rank_logs --run-name experts_different_same_unused_grads --wrap experts --routing different --layout same --unused-grads
+2026-12-20 17:53:43 | INFO | [rank 1] Arguments: {'routing': 'different', 'layout': 'same', 'wrap': 'experts', 'unused_grads': True, 'lr': 0.0001, 'timeout_sec': 45, 'grad_tol': 1e-05, 'param_tol': 1e-05, 'log_dir': 'fsdp2_gradient_test_logs/rank_logs', 'run_name': 'experts_different_same_unused_grads', 'fail_on_mismatch': False}
+2026-12-20 17:53:43 | INFO | [rank 1] PyTorch=2.16.0+cu132 CUDA=13.2
+2026-12-20 17:53:43 | INFO | LOG START rank=0 local_rank=0 host=8e78be396bf6 pid=1367 file=/workspace/fsdp_issue/fsdp2_gradient_test_logs/rank_logs/experts_different_same_unused_grads.rank0.log
+2026-12-20 17:53:43 | INFO | [rank 0] Command: fsdp2_expert_gradient_test.py --timeout-sec 45 --log-dir fsdp2_gradient_test_logs/rank_logs --run-name experts_different_same_unused_grads --wrap experts --routing different --layout same --unused-grads
+2026-12-20 17:53:43 | INFO | [rank 0] Arguments: {'routing': 'different', 'layout': 'same', 'wrap': 'experts', 'unused_grads': True, 'lr': 0.0001, 'timeout_sec': 45, 'grad_tol': 1e-05, 'param_tol': 1e-05, 'log_dir': 'fsdp2_gradient_test_logs/rank_logs', 'run_name': 'experts_different_same_unused_grads', 'fail_on_mismatch': False}
+2026-12-20 17:53:43 | INFO | [rank 0] PyTorch=2.16.0+cu132 CUDA=13.2
+2026-12-20 17:53:44 | INFO | [rank 0] GPU=NVIDIA A100-PCIE-40GB device=cuda:0
+2026-12-20 17:53:44 | INFO | [rank 0] Rank log file=/workspace/fsdp_issue/fsdp2_gradient_test_logs/rank_logs/experts_different_same_unused_grads.rank0.log
+2026-12-20 17:53:44 | INFO | [rank 1] GPU=NVIDIA A100-PCIE-40GB device=cuda:1
+2026-12-20 17:53:44 | INFO | [rank 1] Rank log file=/workspace/fsdp_issue/fsdp2_gradient_test_logs/rank_logs/experts_different_same_unused_grads.rank1.log
+2026-12-20 17:53:44 | INFO | [rank 0] INITIAL M1 PARAMETER INVENTORY: [('linear.weight', (4, 4), 16)]
+2026-12-20 17:53:44 | INFO | [rank 0] INITIAL M2 PARAMETER INVENTORY: [('linear.weight', (4, 4), 16)]
+2026-12-20 17:53:44 | INFO | [rank 1] INITIAL M1 PARAMETER INVENTORY: [('linear.weight', (4, 4), 16)]
+2026-12-20 17:53:44 | INFO | [rank 1] INITIAL M2 PARAMETER INVENTORY: [('linear.weight', (4, 4), 16)]
+2026-12-20 17:53:45 | INFO | [rank 0] Enabled set_reduce_scatter_unused_params(True)
+2026-12-20 17:53:45 | INFO | [rank 1] Enabled set_reduce_scatter_unused_params(True)
+2026-12-20 17:53:45 | INFO | [rank 0] SELECTED BRANCH=M1; wrap=experts; routing=different; layout=same
+2026-12-20 17:53:45 | INFO | [rank 1] SELECTED BRANCH=M2; wrap=experts; routing=different; layout=same
+2026-12-20 17:53:46 | INFO | [rank 1] FORWARD DONE output_mean=1.50000000 loss=2.50000000 expert_snapshot_keys=['linear.weight'] root_scale_mean=1.00000000
+2026-12-20 17:53:46 | INFO | [rank 1] GATHERED FORWARD PARAM M2.linear.weight: shape=(4, 4) mean=1.50000000 first_values=[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+2026-12-20 17:53:46 | INFO | [rank 1] Starting FSDP2 backward
+2026-12-20 17:53:46 | INFO | [rank 0] FORWARD DONE output_mean=1.50000000 loss=2.50000000 expert_snapshot_keys=['linear.weight'] root_scale_mean=1.00000000
+2026-12-20 17:53:46 | INFO | [rank 0] GATHERED FORWARD PARAM M1.linear.weight: shape=(4, 4) mean=1.50000000 first_values=[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+2026-12-20 17:53:46 | INFO | [rank 0] Starting FSDP2 backward
+2026-12-20 17:53:46 | INFO | [rank 1] FSDP2 backward completed
+2026-12-20 17:53:46 | INFO | [rank 0] FSDP2 backward completed
+2026-12-20 17:53:46 | INFO | [rank 0] CLEAN REFERENCE GRAD root_scale: shape=(4,) global_mean_norm=2.5
+2026-12-20 17:53:46 | INFO | [rank 1] CLEAN REFERENCE GRAD root_scale: shape=(4,) global_mean_norm=2.5
+2026-12-20 17:53:46 | INFO | [rank 0] CLEAN REFERENCE GRAD m1.linear.weight: shape=(4, 4) global_mean_norm=0.25
+2026-12-20 17:53:46 | INFO | [rank 1] CLEAN REFERENCE GRAD m1.linear.weight: shape=(4, 4) global_mean_norm=0.25
+2026-12-20 17:53:46 | INFO | [rank 0] CLEAN REFERENCE GRAD m2.linear.weight: shape=(4, 4) global_mean_norm=0.5
+2026-12-20 17:53:46 | INFO | [rank 1] CLEAN REFERENCE GRAD m2.linear.weight: shape=(4, 4) global_mean_norm=0.5
+2026-12-20 17:53:46 | INFO | [rank 0] FORWARD_ORACLE REFERENCE GRAD root_scale: shape=(4,) global_mean_norm=2.9154758
+2026-12-20 17:53:46 | INFO | [rank 1] FORWARD_ORACLE REFERENCE GRAD root_scale: shape=(4,) global_mean_norm=2.9154758
+2026-12-20 17:53:46 | INFO | [rank 0] FORWARD_ORACLE REFERENCE GRAD m1.linear.weight: shape=(4, 4) global_mean_norm=0.39528471
+2026-12-20 17:53:46 | INFO | [rank 1] FORWARD_ORACLE REFERENCE GRAD m1.linear.weight: shape=(4, 4) global_mean_norm=0.39528471
+2026-12-20 17:53:46 | INFO | [rank 0] FORWARD_ORACLE REFERENCE GRAD m2.linear.weight: shape=(4, 4) global_mean_norm=0.39528471
+2026-12-20 17:53:46 | INFO | [rank 1] FORWARD_ORACLE REFERENCE GRAD m2.linear.weight: shape=(4, 4) global_mean_norm=0.39528471
+2026-12-20 17:53:46 | INFO | [rank 0] GLOBAL FORWARD_OUTPUT_VS_CLEAN_REFERENCE max_abs_error=1
+2026-12-20 17:53:46 | INFO | [rank 0] GLOBAL FORWARD_OUTPUT_VS_FORWARD_ORACLE max_abs_error=0
+2026-12-20 17:53:46 | INFO | [rank 1] GLOBAL FORWARD_OUTPUT_VS_CLEAN_REFERENCE max_abs_error=1
+2026-12-20 17:53:46 | INFO | [rank 0] FORWARD_ORACLE_RECONSTRUCTION_RESULT: MATCH (tolerance=1e-05)
+2026-12-20 17:53:46 | INFO | [rank 1] GLOBAL FORWARD_OUTPUT_VS_FORWARD_ORACLE max_abs_error=0
+2026-12-20 17:53:46 | INFO | [rank 1] FORWARD_ORACLE_RECONSTRUCTION_RESULT: MATCH (tolerance=1e-05)
+2026-12-20 17:53:46 | INFO | [rank 0] FORWARD_ORACLE GRAD COMPARE root_scale: placement=Shard(dim=0, coordinate=0, start=0, local_size=2) expected_norm=0.70710677 actual_norm=0.70710677 max_abs_error=0 relative_l2_error=0 grad_is_none=False grad_info=type=DTensor global_shape=(4,) local_shape=(2,) placements=(Shard(dim=0),) result=MATCH
+2026-12-20 17:53:46 | INFO | [rank 1] FORWARD_ORACLE GRAD COMPARE root_scale: placement=Shard(dim=0, coordinate=1, start=2, local_size=2) expected_norm=2.8284271 actual_norm=2.8284271 max_abs_error=0 relative_l2_error=0 grad_is_none=False grad_info=type=DTensor global_shape=(4,) local_shape=(2,) placements=(Shard(dim=0),) result=MATCH
+2026-12-20 17:53:46 | INFO | [rank 0] FORWARD_ORACLE GRAD COMPARE m1.linear.weight: placement=Shard(dim=0, coordinate=0, start=0, local_size=2) expected_norm=0.17677669 actual_norm=0.35355338 max_abs_error=0.0625 relative_l2_error=1 grad_is_none=False grad_info=type=DTensor global_shape=(4, 4) local_shape=(2, 4) placements=(Shard(dim=0),) result=MISMATCH
+2026-12-20 17:53:46 | INFO | [rank 1] FORWARD_ORACLE GRAD COMPARE m1.linear.weight: placement=Shard(dim=0, coordinate=1, start=2, local_size=2) expected_norm=0.35355338 actual_norm=0 max_abs_error=0.125 relative_l2_error=1 grad_is_none=True grad_info=None result=MISMATCH
+2026-12-20 17:53:46 | INFO | [rank 0] FORWARD_ORACLE GRAD COMPARE m2.linear.weight: placement=Shard(dim=0, coordinate=0, start=0, local_size=2) expected_norm=0.17677669 actual_norm=0 max_abs_error=0.0625 relative_l2_error=1 grad_is_none=True grad_info=None result=MISMATCH
+2026-12-20 17:53:46 | INFO | [rank 1] FORWARD_ORACLE GRAD COMPARE m2.linear.weight: placement=Shard(dim=0, coordinate=1, start=2, local_size=2) expected_norm=0.35355338 actual_norm=0.70710677 max_abs_error=0.125 relative_l2_error=1 grad_is_none=False grad_info=type=DTensor global_shape=(4, 4) local_shape=(2, 4) placements=(Shard(dim=0),) result=MISMATCH
+2026-12-20 17:53:46 | INFO | [rank 0] FORWARD_ORACLE GRADIENT_COMPARISON_RESULT: MISMATCH
+2026-12-20 17:53:46 | INFO | [rank 1] FORWARD_ORACLE GRADIENT_COMPARISON_RESULT: MISMATCH
+2026-12-20 17:53:46 | INFO | [rank 0] CLEAN_REFERENCE GRAD COMPARE root_scale: placement=Shard(dim=0, coordinate=0, start=0, local_size=2) expected_norm=1.767767 actual_norm=0.70710677 max_abs_error=0.75 relative_l2_error=0.59999997 grad_is_none=False grad_info=type=DTensor global_shape=(4,) local_shape=(2,) placements=(Shard(dim=0),) result=MISMATCH
+2026-12-20 17:53:46 | INFO | [rank 1] CLEAN_REFERENCE GRAD COMPARE root_scale: placement=Shard(dim=0, coordinate=1, start=2, local_size=2) expected_norm=1.767767 actual_norm=2.8284271 max_abs_error=0.75 relative_l2_error=0.59999997 grad_is_none=False grad_info=type=DTensor global_shape=(4,) local_shape=(2,) placements=(Shard(dim=0),) result=MISMATCH
+2026-12-20 17:53:46 | INFO | [rank 0] CLEAN_REFERENCE GRAD COMPARE m1.linear.weight: placement=Shard(dim=0, coordinate=0, start=0, local_size=2) expected_norm=0.17677669 actual_norm=0.35355338 max_abs_error=0.0625 relative_l2_error=1 grad_is_none=False grad_info=type=DTensor global_shape=(4, 4) local_shape=(2, 4) placements=(Shard(dim=0),) result=MISMATCH
+2026-12-20 17:53:46 | INFO | [rank 1] CLEAN_REFERENCE GRAD COMPARE m1.linear.weight: placement=Shard(dim=0, coordinate=1, start=2, local_size=2) expected_norm=0.17677669 actual_norm=0 max_abs_error=0.0625 relative_l2_error=1 grad_is_none=True grad_info=None result=MISMATCH
+2026-12-20 17:53:46 | INFO | [rank 0] CLEAN_REFERENCE GRAD COMPARE m2.linear.weight: placement=Shard(dim=0, coordinate=0, start=0, local_size=2) expected_norm=0.35355338 actual_norm=0 max_abs_error=0.125 relative_l2_error=1 grad_is_none=True grad_info=None result=MISMATCH
+2026-12-20 17:53:46 | INFO | [rank 1] CLEAN_REFERENCE GRAD COMPARE m2.linear.weight: placement=Shard(dim=0, coordinate=1, start=2, local_size=2) expected_norm=0.35355338 actual_norm=0.70710677 max_abs_error=0.125 relative_l2_error=1 grad_is_none=False grad_info=type=DTensor global_shape=(4, 4) local_shape=(2, 4) placements=(Shard(dim=0),) result=MISMATCH
+2026-12-20 17:53:46 | INFO | [rank 0] CLEAN_REFERENCE GRADIENT_COMPARISON_RESULT: MISMATCH
+2026-12-20 17:53:46 | INFO | [rank 1] CLEAN_REFERENCE GRADIENT_COMPARISON_RESULT: MISMATCH
+2026-12-20 17:53:46 | INFO | [rank 1] Optimizer step completed
+2026-12-20 17:53:46 | INFO | [rank 0] Optimizer step completed
+2026-12-20 17:53:46 | INFO | [rank 1] FORWARD_ORACLE PARAM UPDATE COMPARE root_scale: placement=Shard(dim=0, coordinate=1, start=2, local_size=2) expected_local_norm=1.4139308 actual_local_norm=1.4139308 max_abs_error=0 result=MATCH
+2026-12-20 17:53:46 | INFO | [rank 0] FORWARD_ORACLE PARAM UPDATE COMPARE root_scale: placement=Shard(dim=0, coordinate=0, start=0, local_size=2) expected_local_norm=1.4141428 actual_local_norm=1.4141428 max_abs_error=0 result=MATCH
+2026-12-20 17:53:46 | INFO | [rank 1] FORWARD_ORACLE PARAM UPDATE COMPARE m1.linear.weight: placement=Shard(dim=0, coordinate=1, start=2, local_size=2) expected_local_norm=2.8283918 actual_local_norm=2.8284271 max_abs_error=1.2516975e-05 result=MISMATCH
+2026-12-20 17:53:46 | INFO | [rank 0] FORWARD_ORACLE PARAM UPDATE COMPARE m1.linear.weight: placement=Shard(dim=0, coordinate=0, start=0, local_size=2) expected_local_norm=2.8284094 actual_local_norm=2.8283918 max_abs_error=6.2584877e-06 result=MATCH
+2026-12-20 17:53:46 | INFO | [rank 1] FORWARD_ORACLE PARAM UPDATE COMPARE m2.linear.weight: placement=Shard(dim=0, coordinate=1, start=2, local_size=2) expected_local_norm=5.6568189 actual_local_norm=5.6567836 max_abs_error=1.2516975e-05 result=MISMATCH
+2026-12-20 17:53:46 | INFO | [rank 0] FORWARD_ORACLE PARAM UPDATE COMPARE m2.linear.weight: placement=Shard(dim=0, coordinate=0, start=0, local_size=2) expected_local_norm=5.6568365 actual_local_norm=5.6568542 max_abs_error=6.1988831e-06 result=MATCH
+2026-12-20 17:53:46 | INFO | [rank 0] FORWARD_ORACLE PARAMETER_UPDATE_RESULT: MISMATCH
+2026-12-20 17:53:46 | INFO | [rank 1] FORWARD_ORACLE PARAMETER_UPDATE_RESULT: MISMATCH
+2026-12-20 17:53:46 | INFO | [rank 0] CLEAN_REFERENCE PARAM UPDATE COMPARE root_scale: placement=Shard(dim=0, coordinate=0, start=0, local_size=2) expected_local_norm=1.4140368 actual_local_norm=1.4141428 max_abs_error=7.4982643e-05 result=MISMATCH
+2026-12-20 17:53:46 | INFO | [rank 1] CLEAN_REFERENCE PARAM UPDATE COMPARE root_scale: placement=Shard(dim=0, coordinate=1, start=2, local_size=2) expected_local_norm=1.4140368 actual_local_norm=1.4139308 max_abs_error=7.4982643e-05 result=MISMATCH
+2026-12-20 17:53:46 | INFO | [rank 0] CLEAN_REFERENCE PARAM UPDATE COMPARE m1.linear.weight: placement=Shard(dim=0, coordinate=0, start=0, local_size=2) expected_local_norm=2.8284094 actual_local_norm=2.8283918 max_abs_error=6.2584877e-06 result=MATCH
+2026-12-20 17:53:46 | INFO | [rank 1] CLEAN_REFERENCE PARAM UPDATE COMPARE m1.linear.weight: placement=Shard(dim=0, coordinate=1, start=2, local_size=2) expected_local_norm=2.8284094 actual_local_norm=2.8284271 max_abs_error=6.2584877e-06 result=MATCH
+2026-12-20 17:53:46 | INFO | [rank 0] CLEAN_REFERENCE PARAM UPDATE COMPARE m2.linear.weight: placement=Shard(dim=0, coordinate=0, start=0, local_size=2) expected_local_norm=5.6568189 actual_local_norm=5.6568542 max_abs_error=1.2516975e-05 result=MISMATCH
+2026-12-20 17:53:46 | INFO | [rank 1] CLEAN_REFERENCE PARAM UPDATE COMPARE m2.linear.weight: placement=Shard(dim=0, coordinate=1, start=2, local_size=2) expected_local_norm=5.6568189 actual_local_norm=5.6567836 max_abs_error=1.2516975e-05 result=MISMATCH
+2026-12-20 17:53:46 | INFO | [rank 0] CLEAN_REFERENCE PARAMETER_UPDATE_RESULT: MISMATCH
+2026-12-20 17:53:46 | INFO | [rank 1] CLEAN_REFERENCE PARAMETER_UPDATE_RESULT: MISMATCH
+2026-12-20 17:53:46 | INFO | [rank 0] BACKWARD_PATH_RESULT: MISMATCH
+2026-12-20 17:53:46 | INFO | [rank 0] END_TO_END_CLEAN_RESULT: MISMATCH
+2026-12-20 17:53:46 | INFO | [rank 1] BACKWARD_PATH_RESULT: MISMATCH
+2026-12-20 17:53:46 | INFO | [rank 0] Interpretation: FORWARD_ORACLE isolates backward against the actual gathered forward values; CLEAN_REFERENCE checks the full path against correct initial parameters.
+2026-12-20 17:53:46 | INFO | [rank 1] END_TO_END_CLEAN_RESULT: MISMATCH
+2026-12-20 17:53:46 | INFO | [rank 1] Interpretation: FORWARD_ORACLE isolates backward against the actual gathered forward values; CLEAN_REFERENCE checks the full path against correct initial parameters.

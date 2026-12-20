@@ -1,0 +1,13 @@
+Same-order FSDP2 control preflight: 2026-12-20T18:10:09+00:00
+Host: 8e78be396bf6
+Python: /venv/main/bin/python
+torchrun: /venv/main/bin/torchrun
+CUDA_VISIBLE_DEVICES=0,1
+/venv/main/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:376: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+PyTorch: 2.16.0+cu132
+CUDA build: 13.2
+CUDA available: True
+Visible CUDA devices: 2
+GPU 0: NVIDIA A100-PCIE-40GB
+GPU 1: NVIDIA A100-PCIE-40GB

@@ -1,0 +1,71 @@
+FSDP2 gradient test suite started: 2026-12-20T06:43:32+00:00
+Python test: /workspace/fsdp_issue/fsdp2_expert_gradient_test.py
+Log root: /workspace/fsdp_issue/fsdp2_gradient_test_logs
+Rank logs: /workspace/fsdp_issue/fsdp2_gradient_test_logs/rank_logs
+Console logs: /workspace/fsdp_issue/fsdp2_gradient_test_logs/console
+Summary: /workspace/fsdp_issue/fsdp2_gradient_test_logs/summary_20261220_064330.txt
+Run timeout: 90s; process-group timeout: 45s
+
+
+======================================================================
+[1] 00_experts_same_route_baseline
+Expectation: match
+Run name: 20261220_064330_00_experts_same_route_baseline
+Command: timeout 90s torchrun --standalone --nproc_per_node=2 /workspace/fsdp_issue/fsdp2_expert_gradient_test.py --timeout-sec 45 --log-dir /workspace/fsdp_issue/fsdp2_gradient_test_logs/rank_logs --run-name 20261220_064330_00_experts_same_route_baseline --fail-on-mismatch --wrap experts --routing same --layout same
+Started: 2026-12-20T06:43:32+00:00
+Console log: /workspace/fsdp_issue/fsdp2_gradient_test_logs/console/20261220_064330_00_experts_same_route_baseline.console.log
+======================================================================
+Finished: 2026-12-20T06:43:38+00:00
+Exit code: 0
+Status: COMPLETED: forward-oracle backward/parameter-update comparison matched
+Rank logs: /workspace/fsdp_issue/fsdp2_gradient_test_logs/rank_logs/20261220_064330_00_experts_same_route_baseline.rank0.log and /workspace/fsdp_issue/fsdp2_gradient_test_logs/rank_logs/20261220_064330_00_experts_same_route_baseline.rank1.log
+
+
+======================================================================
+[2] 01_experts_different_same_layout
+Expectation: diagnostic
+Run name: 20261220_064330_01_experts_different_same_layout
+Command: timeout 90s torchrun --standalone --nproc_per_node=2 /workspace/fsdp_issue/fsdp2_expert_gradient_test.py --timeout-sec 45 --log-dir /workspace/fsdp_issue/fsdp2_gradient_test_logs/rank_logs --run-name 20261220_064330_01_experts_different_same_layout --fail-on-mismatch --wrap experts --routing different --layout same
+Started: 2026-12-20T06:43:38+00:00
+Console log: /workspace/fsdp_issue/fsdp2_gradient_test_logs/console/20261220_064330_01_experts_different_same_layout.console.log
+======================================================================
+Finished: 2026-12-20T06:43:46+00:00
+Exit code: 1
+Status: NUMERICAL_BACKWARD_MISMATCH: test completed; inspect per-parameter gradient and update comparisons
+Rank logs: /workspace/fsdp_issue/fsdp2_gradient_test_logs/rank_logs/20261220_064330_01_experts_different_same_layout.rank0.log and /workspace/fsdp_issue/fsdp2_gradient_test_logs/rank_logs/20261220_064330_01_experts_different_same_layout.rank1.log
+
+
+======================================================================
+[3] 02_experts_different_same_numel_layout
+Expectation: diagnostic
+Run name: 20261220_064330_02_experts_different_same_numel_layout
+Command: timeout 90s torchrun --standalone --nproc_per_node=2 /workspace/fsdp_issue/fsdp2_expert_gradient_test.py --timeout-sec 45 --log-dir /workspace/fsdp_issue/fsdp2_gradient_test_logs/rank_logs --run-name 20261220_064330_02_experts_different_same_numel_layout --fail-on-mismatch --wrap experts --routing different --layout different_same_numel
+Started: 2026-12-20T06:43:46+00:00
+Console log: /workspace/fsdp_issue/fsdp2_gradient_test_logs/console/20261220_064330_02_experts_different_same_numel_layout.console.log
+======================================================================
+Finished: 2026-12-20T06:43:53+00:00
+Exit code: 1
+Status: NUMERICAL_BACKWARD_MISMATCH: test completed; inspect per-parameter gradient and update comparisons
+Rank logs: /workspace/fsdp_issue/fsdp2_gradient_test_logs/rank_logs/20261220_064330_02_experts_different_same_numel_layout.rank0.log and /workspace/fsdp_issue/fsdp2_gradient_test_logs/rank_logs/20261220_064330_02_experts_different_same_numel_layout.rank1.log
+
+
+======================================================================
+[4] 03_root_different_unused_grads_control
+Expectation: optional_match
+Run name: 20261220_064330_03_root_different_unused_grads_control
+Command: timeout 90s torchrun --standalone --nproc_per_node=2 /workspace/fsdp_issue/fsdp2_expert_gradient_test.py --timeout-sec 45 --log-dir /workspace/fsdp_issue/fsdp2_gradient_test_logs/rank_logs --run-name 20261220_064330_03_root_different_unused_grads_control --fail-on-mismatch --wrap root --routing different --layout same --unused-grads
+Started: 2026-12-20T06:43:53+00:00
+Console log: /workspace/fsdp_issue/fsdp2_gradient_test_logs/console/20261220_064330_03_root_different_unused_grads_control.console.log
+======================================================================
+Finished: 2026-12-20T06:43:59+00:00
+Exit code: 0
+Status: COMPLETED: forward-oracle backward/parameter-update comparison matched
+Rank logs: /workspace/fsdp_issue/fsdp2_gradient_test_logs/rank_logs/20261220_064330_03_root_different_unused_grads_control.rank0.log and /workspace/fsdp_issue/fsdp2_gradient_test_logs/rank_logs/20261220_064330_03_root_different_unused_grads_control.rank1.log
+
+======================================================================
+FSDP2 gradient test suite finished: 2026-12-20T06:43:59+00:00
+Cases executed: 4
+Diagnostic backward mismatches: 2
+Unexpected failures: 0
+Summary file: /workspace/fsdp_issue/fsdp2_gradient_test_logs/summary_20261220_064330.txt
+======================================================================

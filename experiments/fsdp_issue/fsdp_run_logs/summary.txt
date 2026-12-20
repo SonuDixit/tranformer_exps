@@ -1,0 +1,129 @@
+FSDP experiment run started: 2026-12-19T18:16:51+00:00
+Python script: /workspace/fsdp_issue/fsdp_conditional_repro.py
+CUDA_VISIBLE_DEVICES=0,1
+Per-run console logs: /workspace/fsdp_issue/fsdp_run_logs
+Per-rank Python logs: /workspace/fsdp_issue/fsdp_run_logs/rank_logs
+
+
+====================================================================
+[1] 01_fsdp2_experts_same_routing
+Expected command result: pass
+Command: timeout 90s torchrun --standalone --nproc_per_node=2 /workspace/fsdp_issue/fsdp_conditional_repro.py --api fsdp2 --wrap experts --routing same --layout same
+Started: 2026-12-19T18:16:51+00:00
+Console log: /workspace/fsdp_issue/fsdp_run_logs/01_fsdp2_experts_same_routing.console.log
+====================================================================
+Finished: 2026-12-19T18:16:58+00:00
+Exit code: 0
+Status: PASS (inspect numerical metrics in the logs)
+Rank logs: /workspace/fsdp_issue/fsdp_run_logs/rank_logs/01_fsdp2_experts_same_routing.rank0.log and rank1.log
+
+
+====================================================================
+[2] 02_fsdp2_experts_different_same_layout
+Expected command result: pass
+Command: timeout 90s torchrun --standalone --nproc_per_node=2 /workspace/fsdp_issue/fsdp_conditional_repro.py --api fsdp2 --wrap experts --routing different --layout same
+Started: 2026-12-19T18:16:58+00:00
+Console log: /workspace/fsdp_issue/fsdp_run_logs/02_fsdp2_experts_different_same_layout.console.log
+====================================================================
+Finished: 2026-12-19T18:17:06+00:00
+Exit code: 0
+Status: PASS (inspect numerical metrics in the logs)
+Rank logs: /workspace/fsdp_issue/fsdp_run_logs/rank_logs/02_fsdp2_experts_different_same_layout.rank0.log and rank1.log
+
+
+====================================================================
+[3] 03_fsdp2_experts_different_same_numel_layout
+Expected command result: pass
+Command: timeout 90s torchrun --standalone --nproc_per_node=2 /workspace/fsdp_issue/fsdp_conditional_repro.py --api fsdp2 --wrap experts --routing different --layout different_same_numel
+Started: 2026-12-19T18:17:06+00:00
+Console log: /workspace/fsdp_issue/fsdp_run_logs/03_fsdp2_experts_different_same_numel_layout.console.log
+====================================================================
+Finished: 2026-12-19T18:17:14+00:00
+Exit code: 0
+Status: PASS (inspect numerical metrics in the logs)
+Rank logs: /workspace/fsdp_issue/fsdp_run_logs/rank_logs/03_fsdp2_experts_different_same_numel_layout.rank0.log and rank1.log
+
+
+====================================================================
+[4] 04_fsdp2_root_different_forward_only
+Expected command result: pass
+Command: timeout 90s torchrun --standalone --nproc_per_node=2 /workspace/fsdp_issue/fsdp_conditional_repro.py --api fsdp2 --wrap root --routing different --layout same
+Started: 2026-12-19T18:17:14+00:00
+Console log: /workspace/fsdp_issue/fsdp_run_logs/04_fsdp2_root_different_forward_only.console.log
+====================================================================
+Finished: 2026-12-19T18:17:21+00:00
+Exit code: 0
+Status: PASS (inspect numerical metrics in the logs)
+Rank logs: /workspace/fsdp_issue/fsdp_run_logs/rank_logs/04_fsdp2_root_different_forward_only.rank0.log and rank1.log
+
+
+====================================================================
+[5] 05_fsdp2_root_different_backward
+Expected command result: investigate
+Command: timeout 90s torchrun --standalone --nproc_per_node=2 /workspace/fsdp_issue/fsdp_conditional_repro.py --api fsdp2 --wrap root --routing different --layout same --backward
+Started: 2026-12-19T18:17:21+00:00
+Console log: /workspace/fsdp_issue/fsdp_run_logs/05_fsdp2_root_different_backward.console.log
+====================================================================
+Finished: 2026-12-19T18:17:29+00:00
+Exit code: 0
+Status: PASS (inspect numerical metrics in the logs)
+Rank logs: /workspace/fsdp_issue/fsdp_run_logs/rank_logs/05_fsdp2_root_different_backward.rank0.log and rank1.log
+
+
+====================================================================
+[6] 06_fsdp2_root_different_backward_unused_grads
+Expected command result: optional
+Command: timeout 90s torchrun --standalone --nproc_per_node=2 /workspace/fsdp_issue/fsdp_conditional_repro.py --api fsdp2 --wrap root --routing different --layout same --backward --unused-grads
+Started: 2026-12-19T18:17:29+00:00
+Console log: /workspace/fsdp_issue/fsdp_run_logs/06_fsdp2_root_different_backward_unused_grads.console.log
+====================================================================
+Finished: 2026-12-19T18:17:36+00:00
+Exit code: 0
+Status: PASS (inspect numerical metrics in the logs)
+Rank logs: /workspace/fsdp_issue/fsdp_run_logs/rank_logs/06_fsdp2_root_different_backward_unused_grads.rank0.log and rank1.log
+
+
+====================================================================
+[7] 07_fsdp1_experts_same_routing
+Expected command result: pass
+Command: timeout 90s torchrun --standalone --nproc_per_node=2 /workspace/fsdp_issue/fsdp_conditional_repro.py --api fsdp1 --wrap experts --routing same --layout same --dist-debug off
+Started: 2026-12-19T18:17:36+00:00
+Console log: /workspace/fsdp_issue/fsdp_run_logs/07_fsdp1_experts_same_routing.console.log
+====================================================================
+Finished: 2026-12-19T18:17:43+00:00
+Exit code: 0
+Status: PASS (inspect numerical metrics in the logs)
+Rank logs: /workspace/fsdp_issue/fsdp_run_logs/rank_logs/07_fsdp1_experts_same_routing.rank0.log and rank1.log
+
+
+====================================================================
+[8] 08_fsdp1_experts_different_debug_off
+Expected command result: pass
+Command: timeout 90s torchrun --standalone --nproc_per_node=2 /workspace/fsdp_issue/fsdp_conditional_repro.py --api fsdp1 --wrap experts --routing different --layout same --dist-debug off
+Started: 2026-12-19T18:17:43+00:00
+Console log: /workspace/fsdp_issue/fsdp_run_logs/08_fsdp1_experts_different_debug_off.console.log
+====================================================================
+Finished: 2026-12-19T18:17:50+00:00
+Exit code: 0
+Status: PASS (inspect numerical metrics in the logs)
+Rank logs: /workspace/fsdp_issue/fsdp_run_logs/rank_logs/08_fsdp1_experts_different_debug_off.rank0.log and rank1.log
+
+
+====================================================================
+[9] 09_fsdp1_experts_different_debug_detail
+Expected command result: fail
+Command: timeout 90s torchrun --standalone --nproc_per_node=2 /workspace/fsdp_issue/fsdp_conditional_repro.py --api fsdp1 --wrap experts --routing different --layout same --dist-debug detail
+Started: 2026-12-19T18:17:50+00:00
+Console log: /workspace/fsdp_issue/fsdp_run_logs/09_fsdp1_experts_different_debug_detail.console.log
+====================================================================
+Finished: 2026-12-19T18:17:57+00:00
+Exit code: 1
+Status: EXPECTED_NONZERO_OR_TIMEOUT (inspect log to distinguish validator error from hang)
+Rank logs: /workspace/fsdp_issue/fsdp_run_logs/rank_logs/09_fsdp1_experts_different_debug_detail.rank0.log and rank1.log
+
+====================================================================
+Run matrix finished: 2026-12-19T18:17:57+00:00
+Experiments executed: 9
+Unexpected failures: 0
+Summary: /workspace/fsdp_issue/fsdp_run_logs/summary.txt
+====================================================================

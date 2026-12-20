@@ -1,0 +1,14 @@
+2026-12-19 18:17:17 | INFO | MainProcess | LOG START | run=04_fsdp2_root_different_forward_only rank=1 local_rank=1 host=c01d056bf256 pid=1696 log_file=/workspace/fsdp_issue/fsdp_run_logs/rank_logs/04_fsdp2_root_different_forward_only.rank1.log
+2026-12-19 18:17:17 | INFO | MainProcess | [rank 1] Full command: /workspace/fsdp_issue/fsdp_conditional_repro.py --timeout-sec 35 --log-dir /workspace/fsdp_issue/fsdp_run_logs/rank_logs --run-name 04_fsdp2_root_different_forward_only --api fsdp2 --wrap root --routing different --layout same
+2026-12-19 18:17:17 | INFO | MainProcess | [rank 1] Arguments: {'api': 'fsdp2', 'wrap': 'root', 'routing': 'different', 'layout': 'same', 'dist_debug': 'off', 'backward': False, 'unused_grads': False, 'steps': 1, 'timeout_sec': 35, 'log_dir': '/workspace/fsdp_issue/fsdp_run_logs/rank_logs', 'run_name': '04_fsdp2_root_different_forward_only'}
+2026-12-19 18:17:17 | INFO | MainProcess | [rank 1] PyTorch version: 2.16.0+cu132; CUDA build: 13.2
+2026-12-19 18:17:18 | INFO | MainProcess | [rank 1] CUDA device: NVIDIA A100-PCIE-40GB; device=cuda:1
+2026-12-19 18:17:18 | INFO | MainProcess | [rank 1] Rank log file: /workspace/fsdp_issue/fsdp_run_logs/rank_logs/04_fsdp2_root_different_forward_only.rank1.log
+2026-12-19 18:17:18 | INFO | MainProcess | [rank 1] INITIAL M1 parameter inventory: [('linear.weight', (4, 4), 16)]
+2026-12-19 18:17:18 | INFO | MainProcess | [rank 1] INITIAL M2 parameter inventory: [('linear.weight', (4, 4), 16)]
+2026-12-19 18:17:19 | INFO | MainProcess | [rank 1] STEP 0: api=fsdp2 wrap=root routing=different layout=same dist_debug=off branch=M2
+2026-12-19 18:17:19 | INFO | MainProcess | [rank 1] FORWARD PARAM M2.linear.weight: shape=(4, 4) expected=2.0 mean=2.0000 max_abs_error=0.0000 first_values=[2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0]
+2026-12-19 18:17:19 | INFO | MainProcess | [rank 1] Selected M2; expert parameter max_abs_error=0.000000
+2026-12-19 18:17:19 | INFO | MainProcess | [rank 1] FORWARD DONE: output_shape=(2, 4) output_mean=2.000000 loss=4.000000 parameter_error=0.000000
+2026-12-19 18:17:19 | INFO | MainProcess | [rank 1] GLOBAL max parameter error across ranks: 0.000000
+2026-12-19 18:17:19 | INFO | MainProcess | [rank 1] Experiment completed

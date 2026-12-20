@@ -1,0 +1,44 @@
+Same-order FSDP2 control suite started: 2026-12-20T18:10:11+00:00
+Python test: /workspace/fsdp_issue/fsdp2_same_order_gradient_test.py
+Log root: /workspace/fsdp_issue/fsdp2_same_order_logs
+Rank logs: /workspace/fsdp_issue/fsdp2_same_order_logs/rank_logs
+Console logs: /workspace/fsdp_issue/fsdp2_same_order_logs/console
+Summary: /workspace/fsdp_issue/fsdp2_same_order_logs/summary_20261220_181009.txt
+Run timeout: 90s; process-group timeout: 45s
+Execution: both ranks call M1 then M2; rank 0 selects M1, rank 1 selects M2
+Unused-gradient handling: enabled
+
+
+======================================================================
+[1] same_order_same_unused_grads
+Expected: SAME_ORDER_CONTROL_RESULT: MATCH
+Run name: 20261220_181009_same_order_same_unused_grads
+Command: timeout 90s torchrun --standalone --nproc_per_node=2 /workspace/fsdp_issue/fsdp2_same_order_gradient_test.py --timeout-sec 45 --log-dir /workspace/fsdp_issue/fsdp2_same_order_logs/rank_logs --run-name 20261220_181009_same_order_same_unused_grads --fail-on-mismatch --wrap experts --routing different --layout same --unused-grads
+Started: 2026-12-20T18:10:11+00:00
+Console log: /workspace/fsdp_issue/fsdp2_same_order_logs/console/20261220_181009_same_order_same_unused_grads.console.log
+======================================================================
+Finished: 2026-12-20T18:10:18+00:00
+Exit code: 0
+Status: PASS: same-order forward, gradient, and parameter-update checks matched
+Rank logs: /workspace/fsdp_issue/fsdp2_same_order_logs/rank_logs/20261220_181009_same_order_same_unused_grads.rank0.log and /workspace/fsdp_issue/fsdp2_same_order_logs/rank_logs/20261220_181009_same_order_same_unused_grads.rank1.log
+
+
+======================================================================
+[2] same_order_different_same_numel_unused_grads
+Expected: SAME_ORDER_CONTROL_RESULT: MATCH
+Run name: 20261220_181009_same_order_different_same_numel_unused_grads
+Command: timeout 90s torchrun --standalone --nproc_per_node=2 /workspace/fsdp_issue/fsdp2_same_order_gradient_test.py --timeout-sec 45 --log-dir /workspace/fsdp_issue/fsdp2_same_order_logs/rank_logs --run-name 20261220_181009_same_order_different_same_numel_unused_grads --fail-on-mismatch --wrap experts --routing different --layout different_same_numel --unused-grads
+Started: 2026-12-20T18:10:18+00:00
+Console log: /workspace/fsdp_issue/fsdp2_same_order_logs/console/20261220_181009_same_order_different_same_numel_unused_grads.console.log
+======================================================================
+Finished: 2026-12-20T18:10:26+00:00
+Exit code: 0
+Status: PASS: same-order forward, gradient, and parameter-update checks matched
+Rank logs: /workspace/fsdp_issue/fsdp2_same_order_logs/rank_logs/20261220_181009_same_order_different_same_numel_unused_grads.rank0.log and /workspace/fsdp_issue/fsdp2_same_order_logs/rank_logs/20261220_181009_same_order_different_same_numel_unused_grads.rank1.log
+
+======================================================================
+Same-order FSDP2 control suite finished: 2026-12-20T18:10:26+00:00
+Cases executed: 2
+Failures: 0
+Summary file: /workspace/fsdp_issue/fsdp2_same_order_logs/summary_20261220_181009.txt
+======================================================================
